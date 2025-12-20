@@ -54,7 +54,7 @@ namespace Synesthesia.Infrastructure.Services
 
             var searchRequest = new SearchRequest(SearchRequest.Types.Track, query)
             {
-                Limit = 5
+                Limit = 10
             };
 
             // ---------------------------------------------

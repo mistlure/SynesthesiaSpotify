@@ -18,7 +18,7 @@ namespace Synesthesia.Infrastructure.Services
         // HTTP client for making requests.
         private readonly HttpClient _httpClient;
 
-        // Model URL for image classification.
+        // Need to fix (GeminiVisionService prefered)
         private const string ModelUrl = "https://api-inference.huggingface.co/models/microsoft/resnet-50";
 
         public HuggingFaceVisionService(IConfiguration configuration)
@@ -35,7 +35,7 @@ namespace Synesthesia.Infrastructure.Services
             /////////////////////////////////////////////////////////////
             // Get the API Token from configuration.
             /////////////////////////////////////////////////////////////
-            
+
             var token = _configuration["HuggingFace:Token"];
 
             if (string.IsNullOrEmpty(token))
@@ -45,7 +45,7 @@ namespace Synesthesia.Infrastructure.Services
             // Prepare the Image Data.
             // Convert the incoming Stream into a Byte Array because HttpClient requires a fixed payload.
             /////////////////////////////////////////////////////////////
-            
+
             using var memoryStream = new MemoryStream();
             await imageStream.CopyToAsync(memoryStream);
             var imageBytes = memoryStream.ToArray();
@@ -54,7 +54,7 @@ namespace Synesthesia.Infrastructure.Services
             // Configure the HTTP Request.
             // Set Authorization Header (Bearer Token) and Content.
             /////////////////////////////////////////////////////////////
-            
+
             using var request = new HttpRequestMessage(HttpMethod.Post, ModelUrl);
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
             request.Content = new ByteArrayContent(imageBytes);
@@ -62,7 +62,7 @@ namespace Synesthesia.Infrastructure.Services
             /////////////////////////////////////////////////////////////
             // Send Request & Receive Response.
             /////////////////////////////////////////////////////////////
-            
+
             var response = await _httpClient.SendAsync(request);
             var responseBody = await response.Content.ReadAsStringAsync();
 
@@ -80,7 +80,7 @@ namespace Synesthesia.Infrastructure.Services
             /////////////////////////////////////////////////////////////
             // Parse JSON Response.
             /////////////////////////////////////////////////////////////
-            
+
             var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
 
             try

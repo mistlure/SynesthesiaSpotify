@@ -14,9 +14,9 @@ namespace Synesthesia.API
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
-           
 
-            builder.Services.AddScoped<IVisionService, RandomVisionService>();
+
+            builder.Services.AddHttpClient<IVisionService, GeminiVisionService>();
 
             builder.Services.AddScoped<IMusicService, SpotifyService>();
 
@@ -38,3 +38,7 @@ namespace Synesthesia.API
         }
     }
 }
+
+// Image format changing.
+// Better Frontend.
+// Integrate Spotify metrics into selection process.
