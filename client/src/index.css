@@ -1,0 +1,56 @@
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #121212;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+h1 { font-size: 3.2em; line-height: 1.1; margin: 0; }
+h2 { font-size: 2em; margin-bottom: 10px; }
+
+button {
+  border-radius: 50px;
+  border: 1px solid transparent;
+  padding: 0.8em 2em;
+  font-size: 1em;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: #1DB954;
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.1s;
+}
+button:hover { background-color: #1ed760; transform: scale(1.05); }
+button:active { transform: scale(0.95); }
+button:disabled { background-color: #555; cursor: not-allowed; transform: none; }
+
+.upload-box {
+  background: #282828;
+  padding: 30px;
+  border-radius: 15px;
+  border: 2px dashed #555;
+  text-align: center;
+  transition: 0.3s;
+}
+.upload-box:hover { border-color: #1DB954; }
+
+.track-list { list-style: none; padding: 0; width: 100%; max-width: 600px; margin: 0 auto; }
+.track-item {
+  background: #181818;
+  margin-bottom: 10px;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.2s;
+}
+.track-item:hover { background: #282828; }

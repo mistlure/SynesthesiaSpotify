@@ -3,24 +3,28 @@
 !*/
 
 !*.cs
-
 !*.csproj
-
 !.gitignore
 !README.md
-
 !*.cshtml
 !*.razor
 !*.html
 !*.css
-!*.js
 !*.json
 !wwwroot/**
+
+!*.js
+!*.jsx
+!*.svg
+!*.png
+!*.ico
+
+node_modules/
+dist/
 
 appsettings.Development.json
 appsettings.Local.json
 secrets.json
-
 bin/
 obj/
 .vs/
