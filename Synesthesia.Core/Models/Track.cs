@@ -16,5 +16,6 @@ namespace Synesthesia.Core.Models
         public string AlbumName { get; set; } = string.Empty;
         public string ImageUrl { get; set; } = string.Empty;
         public string ExternalUrl { get; set; } = string.Empty;
+        public string PreviewUrl { get; set; }
     }
 }

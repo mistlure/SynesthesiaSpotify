@@ -1,65 +1,47 @@
 function Playlist({ tracks }) {
   if (tracks.length === 0) return null
 
+  const getTrackId = (url) => {
+    if (!url) return null
+    const parts = url.split('/')
+    return parts[parts.length - 1].split('?')[0]
+  }
+
   return (
     <div style={{ marginTop: '40px', maxWidth: '600px', margin: '40px auto' }}>
-      <h2 style={{ textAlign: 'center', marginBottom: '20px' }}>Your Playlist</h2>
+      <h2 style={{ textAlign: 'center', marginBottom: '20px' }}>Your Vibe</h2>
       
-      <ul className="track-list">
+      <ul className="track-list" style={{ listStyle: 'none', padding: 0 }}>
         {tracks.map((song, index) => {
-          const searchQuery = encodeURIComponent(`${song.artist} ${song.title || song.name}`)
-          const spotifyUrl = `https://open.spotify.com/search/${searchQuery}`
-          
-          const imageUrl = song.imageUrl || "https://cdn-icons-png.flaticon.com/512/461/461238.png"
+          const trackId = getTrackId(song.externalUrl)
 
           return (
-            <li key={index} className="track-item" style={{ display: 'flex', alignItems: 'center', gap: '15px', padding: '10px' }}>
-              
-              {}
-              <img 
-                src={imageUrl} 
-                alt="Album Art" 
-                style={{ 
-                  width: '50px', 
-                  height: '50px', 
-                  borderRadius: '4px', 
-                  objectFit: 'cover',
-                  backgroundColor: '#333'
-                }} 
-              />
-
-              <div style={{ flex: 1, overflow: 'hidden' }}>
-                <strong style={{ display: 'block', fontSize: '1rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                  {song.title || song.name}
-                </strong>
-                <span style={{ color: '#b3b3b3', fontSize: '0.85rem' }}>
-                  {song.artist}
-                </span>
-              </div>
-              
-              <a 
-                href={spotifyUrl} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                style={{
-                  textDecoration: 'none',
-                  backgroundColor: '#1DB954',
-                  color: 'white',
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '50%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '1rem',
-                  flexShrink: 0,
-                  transition: 'transform 0.2s'
-                }}
-                onMouseOver={(e) => e.currentTarget.style.transform = 'scale(1.1)'}
-                onMouseOut={(e) => e.currentTarget.style.transform = 'scale(1)'}
-              >
-                ▶
-              </a>
+            <li key={index} className="track-item" style={{ marginBottom: '15px' }}>
+              {trackId ? (
+                <iframe 
+                  style={{ borderRadius: '12px' }} 
+                  src={`https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0`} 
+                  width="100%" 
+                  height="152" 
+                  frameBorder="0" 
+                  allowFullScreen="" 
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                  loading="lazy"
+                ></iframe>
+              ) : (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '15px', background: '#181818', padding: '10px', borderRadius: '8px' }}>
+                   <img 
+                    src={song.imageUrl || "https://cdn-icons-png.flaticon.com/512/461/461238.png"} 
+                    alt="Album" 
+                    style={{ width: '50px', height: '50px', borderRadius: '4px' }} 
+                  />
+                  <div>
+                    <strong>{song.title || song.name}</strong>
+                    <br/>
+                    <span style={{ color: '#aaa' }}>{song.artist}</span>
+                  </div>
+                </div>
+              )}
             </li>
           )
         })}

@@ -80,7 +80,8 @@ namespace Synesthesia.Infrastructure.Services
                         AlbumName = item.Album.Name,
                         // Safely try to get the first album cover image.
                         ImageUrl = item.Album.Images.FirstOrDefault()?.Url ?? "",
-                        ExternalUrl = item.ExternalUrls.ContainsKey("spotify") ? item.ExternalUrls["spotify"] : ""
+                        ExternalUrl = item.ExternalUrls.ContainsKey("spotify") ? item.ExternalUrls["spotify"] : "",
+                        PreviewUrl = item.PreviewUrl
                     });
                 }
             }
