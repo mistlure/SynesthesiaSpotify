@@ -16,7 +16,7 @@ function App() {
       const formData = new FormData()
       formData.append('file', file)
 
-      const response = await fetch('https://localhost:32775/api/Music/generate', {
+      const response = await fetch('https://localhost:32771/api/Music/generate', {
         method: 'POST',
         body: formData
       })

@@ -14,5 +14,6 @@ namespace Synesthesia.Core.Models
         public List<string> Tags { get; set; } = new();
         public string Description { get; set; } = string.Empty;
         public string AccentColor { get; set; } = string.Empty;
+        public MoodAnalysisResult Mood { get; set; } = new();
     }
 }
